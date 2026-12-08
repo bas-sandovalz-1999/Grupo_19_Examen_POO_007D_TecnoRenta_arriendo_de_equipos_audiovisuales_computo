@@ -1,0 +1,17 @@
+# Compilados
+*.class
+out/
+target/
+build/
+
+# IntelliJ IDEA
+.idea/workspace.xml
+.idea/shelf/
+*.iws
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Secretos
+.env
