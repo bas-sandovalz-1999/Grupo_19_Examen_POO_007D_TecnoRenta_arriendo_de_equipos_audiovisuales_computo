@@ -5,10 +5,13 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>cl.duoc</groupId>
-    <artifactId>patagonia-trails</artifactId>
+    <artifactId>tecno-renta</artifactId>
     <version>1.0</version>
-    <packaging>jar</packaging>
-    <name>Patagonia Trails · Examen recuperativo DSY1102</name>
+    <packaging>pom</packaging>
+    <name>tecno-renta_gestion</name>
+    <modules>
+        <module>TecnoRenta</module>
+    </modules>
 
     <properties>
         <maven.compiler.release>21</maven.compiler.release>

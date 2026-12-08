@@ -6,7 +6,7 @@
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
-        <module name="TecnoRenta — Gestión de Arriendo de Equipos Audiovisuales y Cómputo." />
+        <module name="TecnoRenta" />
       </profile>
     </annotationProcessing>
   </component>
