@@ -25,6 +25,12 @@ public class EquipoAudiovisual extends Equipo implements GarantiaExtendida{
     }
 
     public void setResolucion(String resolucion) {
+        if (resolucion == null ||
+                (!resolucion.equals(RES_HD) &&
+                        !resolucion.equals(RES_FULL_HD) &&
+                        !resolucion.equals(RES_4K))) {
+            throw new IllegalArgumentException("Resolucion invalida, Use HD, Full HD o 4K.");
+        }
         this.resolucion = resolucion;
     }
 
@@ -38,16 +44,20 @@ public class EquipoAudiovisual extends Equipo implements GarantiaExtendida{
 
     @Override
     public double calcularCostoArriendoFinal() {
-        return 0;
+        double total = getValorBaseDiario() * getDiasArriendo();
+        if (incluyeTripode) {
+            total += total * RECARGO_TRIPODE;
+        }
+        return total;
     }
 
     @Override
     public boolean isGarantiaActiva() {
-        return false;
+        return garantiaActiva;
     }
 
     @Override
     public void setGarantiaActiva(boolean activa) {
-
+        this.garantiaActiva = activa;
     }
 }
