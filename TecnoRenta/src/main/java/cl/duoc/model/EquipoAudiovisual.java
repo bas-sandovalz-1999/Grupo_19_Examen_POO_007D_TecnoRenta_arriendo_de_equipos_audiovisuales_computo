@@ -61,3 +61,4 @@ public class EquipoAudiovisual extends Equipo implements GarantiaExtendida{
         this.garantiaActiva = activa;
     }
 }
+
