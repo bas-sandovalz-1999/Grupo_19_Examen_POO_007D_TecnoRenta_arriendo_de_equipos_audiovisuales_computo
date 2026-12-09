@@ -1,6 +1,6 @@
 package cl.duoc.model;
 
-public class EquipoAudiovisual extends Equipo implements GarantiaExtendida{
+public class EquipoAudiovisual extends Equipo{
 
     public static final String TIPO = "Equipo Audiovisual";
     public static final double RECARGO_TRIPODE = 0.15;
@@ -15,8 +15,14 @@ public class EquipoAudiovisual extends Equipo implements GarantiaExtendida{
     public EquipoAudiovisual(String codigo, int diasArriendo, double valorBaseDiario, String resolucion, boolean incluyeTripode) {
         super(codigo, diasArriendo, valorBaseDiario);
         setResolucion(resolucion);
-        this.incluyeTripode = incluyeTripode;
-        this.garantiaActiva = false;
+        setIncluyeTripode(incluyeTripode);
+    }
+
+    public EquipoAudiovisual(int id, String codigo, int diasArriendo, double valorBaseDiario, EstadoEquipo estado, boolean garantiaActiva, Cliente cliente,
+                             String resolucion, boolean incluyeTripode) {
+        super(id, codigo, diasArriendo, valorBaseDiario, estado, garantiaActiva, cliente);
+        setResolucion(resolucion);
+        setIncluyeTripode(incluyeTripode);
     }
 
 
@@ -52,12 +58,9 @@ public class EquipoAudiovisual extends Equipo implements GarantiaExtendida{
     }
 
     @Override
-    public boolean isGarantiaActiva() {
-        return garantiaActiva;
+    public String getTipoEquipo() {
+        return TIPO;
     }
 
-    @Override
-    public void setGarantiaActiva(boolean activa) {
-        this.garantiaActiva = activa;
-    }
+
 }
