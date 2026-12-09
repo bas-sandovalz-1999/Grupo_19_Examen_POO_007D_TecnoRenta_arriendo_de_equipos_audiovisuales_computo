@@ -48,7 +48,7 @@
                 <artifactId>javafx-maven-plugin</artifactId>
                 <version>0.0.8</version>
                 <configuration>
-                    <mainClass>cl.duoc.patagonia.cl.duoc.Launcher</mainClass>
+                    <mainClass>cl.duoc.model.Launcher</mainClass>
                 </configuration>
             </plugin>
         </plugins>
