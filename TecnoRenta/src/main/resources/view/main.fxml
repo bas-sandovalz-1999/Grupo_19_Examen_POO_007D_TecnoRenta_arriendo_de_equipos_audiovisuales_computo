@@ -2,20 +2,23 @@
 
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<AnchorPane prefHeight="681.0" prefWidth="595.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.controller.MainController">
+<AnchorPane prefHeight="681.0" prefWidth="1100.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.controller.MainController">
    <children>
-      <VBox layoutX="14.0" layoutY="14.0" prefHeight="258.0" prefWidth="198.0">
-         <children>
-            <HBox prefHeight="71.0" prefWidth="101.0">
+      <BorderPane layoutX="-200.0" prefHeight="700.0" prefWidth="200.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <left>
+            <VBox prefHeight="700.0" prefWidth="200.0" BorderPane.alignment="CENTER">
                <children>
-                  <Label prefHeight="62.0" prefWidth="76.0" text="TecnoRenta" />
+                  <Label text="TecnoRenta" translateX="40.0" translateY="25.0">
+                     <font>
+                        <Font name="System Bold" size="21.0" />
+                     </font>
+                  </Label>
+                  <Button fx:id="btnNavEquipos" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Equipos" translateX="1.0" translateY="40.0" />
+                  <Button fx:id="btnNavClientes" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Clientes" translateX="1.0" translateY="42.0" />
                </children>
-            </HBox>
-            <VBox prefHeight="68.0" prefWidth="155.0" />
-            <VBox prefHeight="115.0" prefWidth="198.0" />
-         </children>
-      </VBox>
-      <Button layoutX="510.0" layoutY="649.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="93.0" text="Siguiente vista" />
+            </VBox>
+         </left></BorderPane>
    </children>
 </AnchorPane>
