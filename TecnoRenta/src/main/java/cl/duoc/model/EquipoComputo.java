@@ -46,7 +46,7 @@ public class EquipoComputo extends Equipo{
     @Override
     public double calcularCostoArriendoFinal() {
         double total = getValorBaseDiario() * getDiasArriendo();
-        if (memoriaRamGb >= 32) {
+        if (memoriaRamGb >= UMBRAL_RECARGO_RAM) {
             total += total * RECARGO_RAM;
         }
         return total;

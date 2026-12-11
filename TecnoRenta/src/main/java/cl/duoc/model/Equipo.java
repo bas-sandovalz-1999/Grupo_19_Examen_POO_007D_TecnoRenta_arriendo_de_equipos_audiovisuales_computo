@@ -47,9 +47,9 @@ public abstract class Equipo implements GarantiaExtendida {
         return codigo;
     }
 
-    public void validarCodigo(String codigo) {
+    private void validarCodigo(String codigo) {
         if (codigo == null || !codigo.trim().toUpperCase().matches(FORMATO_CODIGO)) {
-            throw new IllegalArgumentException("El código debe tener el formato EQ-000 (ej: EQ-1001).");
+            throw new IllegalArgumentException("El código debe tener el formato EQ-0000 (ej: EQ-1001).");
         }
         this.codigo = codigo.trim().toUpperCase();
     }
