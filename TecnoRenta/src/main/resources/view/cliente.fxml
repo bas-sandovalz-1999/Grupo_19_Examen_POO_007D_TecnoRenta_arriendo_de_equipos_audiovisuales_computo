@@ -1,14 +1,121 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
+<?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="cl.duoc.controller.ClienteController"
-            prefHeight="400.0" prefWidth="600.0">
+<AnchorPane prefHeight="820.0" prefWidth="1450.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.controller.ClienteController">
+    <children>
+        <BorderPane prefHeight="820.0" prefWidth="1450.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+            <left>
+                <VBox prefWidth="200.0" spacing="12.0" BorderPane.alignment="CENTER">
+                    <padding>
+                        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                    </padding>
+                    <children>
+                        <Label text="TecnoRenta">
+                            <font>
+                                <Font name="System Bold" size="21.0" />
+                            </font>
+                        </Label>
+                        <Button fx:id="btnNavEquipos" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Equipos" />
+                        <Button fx:id="btnNavClientes" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Clientes" />
+                    </children>
+                </VBox>
+            </left>
+            <center>
+                <VBox spacing="12.0" BorderPane.alignment="CENTER">
+                    <padding>
+                        <Insets bottom="20.0" left="16.0" right="16.0" top="20.0" />
+                    </padding>
+                    <children>
+                        <VBox spacing="3.0">
+                            <children>
+                                <Label text="Clientes">
+                                    <font>
+                                        <Font name="System Bold" size="22.0" />
+                                    </font>
+                                </Label>
+                                <Label fx:id="lblLimiteCliente" text="Gestión y control de clientes asociados (Máx. 3 equipos arrendados por cliente )" />
+                            </children>
+                        </VBox>
+                        <VBox spacing="4.0">
+                            <children>
+                                <Label text="Buscar Cliente:" />
+                                <TextField fx:id="txtBuscarCliente" promptText="Buscar por RUT o nombre completo..." />
+                            </children>
+                        </VBox>
+                        <TableView fx:id="tblClientes" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colRut" prefWidth="120.0" text="RUT" />
+                                <TableColumn fx:id="colNombreCompleto" prefWidth="170.0" text="Nombre Completo" />
+                                <TableColumn fx:id="colTelefono" prefWidth="110.0" text="Teléfono" />
+                                <TableColumn fx:id="colEquiposArrendados" prefWidth="210.0" text="Equipos Arrendados" />
+                                <TableColumn fx:id="colDescuentoR4" prefWidth="140.0" text="Descuento" />
+                                <TableColumn fx:id="colEstadoArriendos" prefWidth="157.0" text="Estado Arriendos" />
+                            </columns>
+                        </TableView>
+                        <Label fx:id="lblEstadoMensaje" text="Listo • Cargado correctamente." />
+                    </children>
+                </VBox>
+            </center>
+            <right>
+                <VBox prefWidth="310.0" spacing="8.0" BorderPane.alignment="CENTER">
+                    <padding>
+                        <Insets bottom="16.0" left="14.0" right="16.0" top="16.0" />
+                    </padding>
+                    <children>
+                        <Label text="Detalle / Formulario de Cliente">
+                            <font>
+                                <Font name="System Bold" size="16.0" />
+                            </font>
+                        </Label>
 
+                        <VBox spacing="3.0">
+                            <children>
+                                <Label text="RUT (Único y obligatorio)" />
+                                <TextField fx:id="txtRut" promptText="Ej: 17.654.321-0" />
+                            </children>
+                        </VBox>
+
+                        <VBox spacing="3.0">
+                            <children>
+                                <Label text="Nombre" />
+                                <TextField fx:id="txtNombre" promptText="Ej: Rodrigez Peña" />
+                            </children>
+                        </VBox>
+
+                        <VBox spacing="3.0">
+                            <children>
+                                <Label text="Teléfono (9 dígitos)" />
+                                <TextField fx:id="txtTelefono" promptText="Ej: 998765432" />
+                            </children>
+                        </VBox>
+
+                        <VBox spacing="4.0" VBox.vgrow="ALWAYS">
+                            <children>
+                                <Label text="Equipos Asociados (Límite 3)">
+                                    <font>
+                                        <Font name="System Bold" size="12.5" />
+                                    </font>
+                                </Label>
+                                <ListView fx:id="lstEquiposCliente" VBox.vgrow="ALWAYS" />
+                                <Label fx:id="lblResumenEquiposCliente" text="Total: 0 / 3 equipos asociados" />
+                                <Label fx:id="lblEstadoDescuentoR4" text="Descuento (10% desde 3 equipos)" />
+                            </children>
+                        </VBox>
+
+                        <HBox spacing="8.0">
+                            <children>
+                                <Button fx:id="btnGuardarCliente" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Guardar Cliente" HBox.hgrow="ALWAYS" />
+                                <Button fx:id="btnEliminarCliente" mnemonicParsing="false" text="Eliminar" />
+                                <Button fx:id="btnLimpiarCliente" mnemonicParsing="false" text="Limpiar" />
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+            </right>
+        </BorderPane>
+    </children>
 </AnchorPane>
