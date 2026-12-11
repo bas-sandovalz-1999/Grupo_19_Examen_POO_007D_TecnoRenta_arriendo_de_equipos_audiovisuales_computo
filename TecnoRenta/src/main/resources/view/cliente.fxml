@@ -37,7 +37,7 @@
                                         <Font name="System Bold" size="22.0" />
                                     </font>
                                 </Label>
-                                <Label fx:id="lblLimiteCliente" text="Gestión y control de clientes asociados (Máx. 3 equipos arrendados por cliente - R2)" />
+                                <Label fx:id="lblLimiteCliente" text="Gestión y control de clientes asociados (Máx. 3 equipos arrendados por cliente )" />
                             </children>
                         </VBox>
                         <VBox spacing="4.0">
@@ -53,13 +53,69 @@
                                 <TableColumn fx:id="colTelefono" prefWidth="110.0" text="Teléfono" />
                                 <TableColumn fx:id="colEquiposArrendados" prefWidth="210.0" text="Equipos Arrendados" />
                                 <TableColumn fx:id="colDescuentoR4" prefWidth="140.0" text="Descuento" />
-                                <TableColumn fx:id="colEstadoArriendos" prefWidth="130.0" text="Estado Arriendos" />
+                                <TableColumn fx:id="colEstadoArriendos" prefWidth="157.0" text="Estado Arriendos" />
                             </columns>
                         </TableView>
                         <Label fx:id="lblEstadoMensaje" text="Listo • Cargado correctamente." />
                     </children>
                 </VBox>
             </center>
+            <right>
+                <VBox prefWidth="310.0" spacing="8.0" BorderPane.alignment="CENTER">
+                    <padding>
+                        <Insets bottom="16.0" left="14.0" right="16.0" top="16.0" />
+                    </padding>
+                    <children>
+                        <Label text="Detalle / Formulario de Cliente">
+                            <font>
+                                <Font name="System Bold" size="16.0" />
+                            </font>
+                        </Label>
+
+                        <VBox spacing="3.0">
+                            <children>
+                                <Label text="RUT (Único y obligatorio)" />
+                                <TextField fx:id="txtRut" promptText="Ej: 17.654.321-0" />
+                            </children>
+                        </VBox>
+
+                        <VBox spacing="3.0">
+                            <children>
+                                <Label text="Nombre" />
+                                <TextField fx:id="txtNombre" promptText="Ej: Rodrigez Peña" />
+                            </children>
+                        </VBox>
+
+                        <VBox spacing="3.0">
+                            <children>
+                                <Label text="Teléfono (9 dígitos)" />
+                                <TextField fx:id="txtTelefono" promptText="Ej: 998765432" />
+                            </children>
+                        </VBox>
+
+                        <VBox spacing="4.0" VBox.vgrow="ALWAYS">
+                            <children>
+                                <Label text="Equipos Asociados (Límite 3)">
+                                    <font>
+                                        <Font name="System Bold" size="12.5" />
+                                    </font>
+                                </Label>
+                                <ListView fx:id="lstEquiposCliente" VBox.vgrow="ALWAYS" />
+                                <Label fx:id="lblResumenEquiposCliente" text="Total: 0 / 3 equipos asociados" />
+                                <Label fx:id="lblEstadoDescuentoR4" text="Descuento (10% desde 3 equipos)" />
+                            </children>
+                        </VBox>
+
+                        <HBox spacing="8.0">
+                            <children>
+                                <Button fx:id="btnGuardarCliente" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Guardar Cliente" HBox.hgrow="ALWAYS" />
+                                <Button fx:id="btnEliminarCliente" mnemonicParsing="false" text="Eliminar" />
+                                <Button fx:id="btnLimpiarCliente" mnemonicParsing="false" text="Limpiar" />
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+            </right>
         </BorderPane>
     </children>
 </AnchorPane>
