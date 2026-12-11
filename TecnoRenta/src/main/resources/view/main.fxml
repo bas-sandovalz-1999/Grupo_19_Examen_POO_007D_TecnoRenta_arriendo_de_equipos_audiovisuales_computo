@@ -4,6 +4,8 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
@@ -67,6 +69,19 @@
                         </VBox>
                      </children>
                   </HBox>
+                  <TableView fx:id="tblEquipos" VBox.vgrow="ALWAYS">
+                     <columns>
+                        <TableColumn fx:id="colCodigo" prefWidth="90.0" text="Código" />
+                        <TableColumn fx:id="colTipo" prefWidth="110.0" text="Tipo" />
+                        <TableColumn fx:id="colEspecificaciones" prefWidth="170.0" text="Especificaciones" />
+                        <TableColumn fx:id="colDias" prefWidth="65.0" text="Días" />
+                        <TableColumn fx:id="colValorBase" prefWidth="105.0" text="Valor Base/Día" />
+                        <TableColumn fx:id="colGarantia" prefWidth="85.0" text="Garantía" />
+                        <TableColumn fx:id="colEstado" prefWidth="110.0" text="Estado" />
+                        <TableColumn fx:id="colCliente" prefWidth="130.0" text="Cliente" />
+                        <TableColumn fx:id="colCostoTotal" prefWidth="105.0" text="Costo Total" />
+                     </columns>
+                  </TableView>
                </children>
             </VBox>
          </center>
