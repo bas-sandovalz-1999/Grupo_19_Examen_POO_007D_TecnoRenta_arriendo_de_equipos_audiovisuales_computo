@@ -2,5 +2,7 @@
 <project version="4">
   <component name="DataSourcePerFileMappings">
     <file url="file://$PROJECT_DIR$/TecnoRenta/sql/mysql/tecno_renta_mysql.sql" value="09321a7c-4389-4f21-b7d5-c8247c5301bd" />
+    <file url="file://$PROJECT_DIR$/TecnoRenta/src/main/java/cl/duoc/dao/ClienteDaoBD.java" value="09321a7c-4389-4f21-b7d5-c8247c5301bd" />
+    <file url="file://$PROJECT_DIR$/TecnoRenta/src/main/java/cl/duoc/dao/EquipoDaoBD.java" value="09321a7c-4389-4f21-b7d5-c8247c5301bd" />
   </component>
 </project>

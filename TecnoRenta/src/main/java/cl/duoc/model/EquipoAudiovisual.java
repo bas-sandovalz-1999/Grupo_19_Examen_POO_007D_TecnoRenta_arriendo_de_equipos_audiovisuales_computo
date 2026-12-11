@@ -10,7 +10,6 @@ public class EquipoAudiovisual extends Equipo{
 
     private String resolucion;
     private boolean incluyeTripode;
-    private boolean garantiaActiva;
 
     public EquipoAudiovisual(String codigo, int diasArriendo, double valorBaseDiario, String resolucion, boolean incluyeTripode) {
         super(codigo, diasArriendo, valorBaseDiario);

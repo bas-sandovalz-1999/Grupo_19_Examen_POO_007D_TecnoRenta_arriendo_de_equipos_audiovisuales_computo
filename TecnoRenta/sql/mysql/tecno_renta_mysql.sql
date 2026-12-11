@@ -3,7 +3,6 @@ CREATE DATABASE IF NOT EXISTS tecnorenta
     CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE tecnorenta;
 
--- Eliminar primero la tabla hija (equipo) por la clave foránea hacia cliente
 DROP TABLE IF EXISTS equipo;
 DROP TABLE IF EXISTS cliente;
 
@@ -38,13 +37,12 @@ CREATE TABLE equipo (
                         memoria_ram_gb    INT            NULL,
                         tarjeta_dedicada  BOOLEAN        NULL,
 
-    -- Relación 1 a N con Cliente (C4)
+    -- Relación 1 a N con Cliente
                         CONSTRAINT fk_equipo_cliente
                             FOREIGN KEY (id_cliente) REFERENCES cliente(id_cliente)
                                 ON UPDATE CASCADE
                                 ON DELETE RESTRICT,
 
-    -- Las mismas reglas que valida el modelo Java (C1, C5, C6)
                         CONSTRAINT chk_eq_codigo     CHECK (codigo REGEXP '^EQ-[0-9]{4}$'),
                         CONSTRAINT chk_eq_tipo       CHECK (tipo IN ('AUDIOVISUAL', 'COMPUTO')),
                         CONSTRAINT chk_eq_dias       CHECK (dias_arriendo BETWEEN 1 AND 30),
@@ -55,27 +53,24 @@ CREATE TABLE equipo (
 );
 
 -- ------------------------------------------------------------
--- Datos ficticios de ejemplo (C8)
+-- Datos ficticios de ejemplo
 -- ------------------------------------------------------------
 INSERT INTO cliente (rut, nombre_completo, telefono) VALUES
                                                          ('18456321-9', 'Camila Rojas Soto',       '987654321'),
                                                          ('16234890-K', 'Matías Herrera Muñoz',    '912345678'),
                                                          ('19876543-2', 'Valentina Castro Díaz',   '956781234');
 
--- Equipos Audiovisuales (id_cliente = 1 tiene 3 equipos para probar descuento R4 del 10%)
 INSERT INTO equipo (codigo, tipo, dias_arriendo, valor_base_diario, estado, garantia_activa, id_cliente, resolucion, incluye_tripode) VALUES
         ('EQ-1001', 'AUDIOVISUAL', 5,  25000.00, 'ARRENDADO',     TRUE,  1, '4K',      TRUE),
         ('EQ-1002', 'AUDIOVISUAL', 3,  18000.00, 'ARRENDADO',     FALSE, 1, 'Full HD', FALSE),
         ('EQ-1003', 'AUDIOVISUAL', 10, 15000.00, 'DISPONIBLE',    FALSE, NULL, 'HD',   TRUE),
         ('EQ-1004', 'AUDIOVISUAL', 7,  22000.00, 'EN_MANTENCION', TRUE,  NULL, '4K',   FALSE);
 
--- Equipos de Cómputo
 INSERT INTO equipo (codigo, tipo, dias_arriendo, valor_base_diario, estado, garantia_activa, id_cliente, memoria_ram_gb, tarjeta_dedicada) VALUES
         ('EQ-2045', 'COMPUTO', 15, 35000.00, 'ARRENDADO',  TRUE,  1, 32, TRUE),
         ('EQ-2046', 'COMPUTO', 4,  20000.00, 'ARRENDADO',  FALSE, 2, 16, FALSE),
         ('EQ-2047', 'COMPUTO', 12, 45000.00, 'DISPONIBLE', TRUE,  NULL, 64, TRUE);
 
--- Consultas de verificación
 SELECT * FROM cliente ORDER BY id_cliente;
 
 SELECT e.id, e.codigo, e.tipo, e.dias_arriendo, e.valor_base_diario,
