@@ -27,6 +27,8 @@ import java.util.Locale;
 public class MainController {
 
     private static final Locale LOCALE_CL = Locale.forLanguageTag("es-CL");
+    private static final String TIPO_AUDIOVISUAL = "Audiovisual";
+    private static final String TIPO_COMPUTO = "Cómputo";
 
     private final EquipoRepository equipoRepository = new EquipoRepository();
 
@@ -81,11 +83,23 @@ public class MainController {
     @FXML
     private void initialize() {
         tblEquipos.setPlaceholder(new Label("No hay equipos para mostrar."));
-        cmbFiltroTipo.setItems(FXCollections.observableArrayList("Todos", "Audiovisual", "Cómputo"));
+        cmbFiltroTipo.setItems(FXCollections.observableArrayList("Todos", TIPO_AUDIOVISUAL, TIPO_COMPUTO));
         cmbFiltroTipo.setValue("Todos");
 
+        cmbTipoEquipo.setItems(FXCollections.observableArrayList(TIPO_AUDIOVISUAL, TIPO_COMPUTO));
+        cmbEstado.setItems(FXCollections.observableArrayList(EstadoEquipo.values()));
+        cmbResolucion.setItems(FXCollections.observableArrayList(
+                EquipoAudiovisual.RES_HD,
+                EquipoAudiovisual.RES_FULL_HD,
+                EquipoAudiovisual.RES_4K
+        ));
+
+        cmbTipoEquipo.valueProperty().addListener((obs, anterior, actual) -> actualizarCamposPorTipo());
+
         configurarColumnas();
+        cargarClientesEnCombo();
         cargarDatos();
+        limpiarFormulario();
     }
 
     private void configurarColumnas() {
@@ -104,6 +118,16 @@ public class MainController {
         });
     }
 
+    private void cargarClientesEnCombo() {
+        try {
+            List<Cliente> clientes = equipoRepository.listarClientes();
+            cmbCliente.setItems(FXCollections.observableArrayList(clientes));
+        } catch (PersistenciaException e) {
+            cmbCliente.setItems(FXCollections.observableArrayList());
+            mostrarError("Error al cargar clientes: " + e.getMessage());
+        }
+    }
+
     private void cargarDatos() {
         try {
             todosLosEquipos.clear();
@@ -117,6 +141,50 @@ public class MainController {
             actualizarCapacidad();
             mostrarError("Error al cargar equipos: " + e.getMessage());
         }
+    }
+
+    private void actualizarCamposPorTipo() {
+        String tipo = cmbTipoEquipo.getValue();
+        boolean esAudiovisual = TIPO_AUDIOVISUAL.equals(tipo);
+        boolean esComputo = TIPO_COMPUTO.equals(tipo);
+
+        boxAudiovisual.setVisible(esAudiovisual);
+        boxAudiovisual.setManaged(esAudiovisual);
+
+        boxComputo.setVisible(esComputo);
+        boxComputo.setManaged(esComputo);
+    }
+
+    private void limpiarFormulario() {
+        enEdicion = null;
+        txtCodigo.setDisable(false);
+        txtCodigo.clear();
+
+        cmbTipoEquipo.setDisable(false);
+        cmbTipoEquipo.setValue(TIPO_AUDIOVISUAL);
+
+        txtDiasArriendo.clear();
+        txtValorBaseDiario.clear();
+        cmbEstado.setValue(EstadoEquipo.DISPONIBLE);
+        cmbCliente.setValue(null);
+        chkGarantiaExtendida.setSelected(false);
+
+        cmbResolucion.setValue(EquipoAudiovisual.RES_FULL_HD);
+        chkIncluyeTripode.setSelected(false);
+
+        txtMemoriaRam.clear();
+        chkTarjetaDedicada.setSelected(false);
+
+        actualizarCamposPorTipo();
+        actualizarResumenCostos();
+        tblEquipos.getSelectionModel().clearSelection();
+    }
+
+    private void actualizarResumenCostos() {
+        lblCostoBase.setText("Costo Base: $0");
+        lblRecargos.setText("Recargos: $0");
+        lblDescuentoCantidad.setText("Descuento por Cantidad: $0");
+        lblCostoTotal.setText("Costo Total Estimado: $0");
     }
 
     private void actualizarCapacidad() {
