@@ -1,23 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.ComboBox?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.TableColumn?>
-<?import javafx.scene.control.TableView?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<AnchorPane prefHeight="681.0" prefWidth="1100.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.controller.MainController">
+<AnchorPane prefHeight="820.0" prefWidth="1450.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.controller.MainController">
    <children>
-      <BorderPane prefHeight="700.0" prefWidth="1100.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+      <BorderPane prefHeight="820.0" prefWidth="1180.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <left>
-            <VBox prefHeight="700.0" prefWidth="200.0" spacing="12.0" BorderPane.alignment="CENTER">
+            <VBox prefWidth="200.0" spacing="12.0" BorderPane.alignment="CENTER">
                <padding>
                   <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
                </padding>
@@ -33,14 +25,14 @@
             </VBox>
          </left>
          <center>
-            <VBox spacing="14.0" BorderPane.alignment="CENTER">
+            <VBox spacing="12.0" BorderPane.alignment="CENTER">
                <padding>
-                  <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                  <Insets bottom="20.0" left="16.0" right="16.0" top="20.0" />
                </padding>
                <children>
                   <HBox alignment="CENTER_LEFT" spacing="12.0">
                      <children>
-                        <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                        <VBox spacing="3.0" HBox.hgrow="ALWAYS">
                            <children>
                               <Label text="Equipos">
                                  <font>
@@ -50,18 +42,17 @@
                               <Label fx:id="lblCapacidad" text="Audiovisuales: 0/25 • Cómputo: 0/40" />
                            </children>
                         </VBox>
-                        <Button fx:id="btnNuevoEquipo" mnemonicParsing="false" text="+ Nuevo Equipo" />
                      </children>
                   </HBox>
                   <HBox spacing="15.0">
                      <children>
-                        <VBox spacing="5.0">
+                        <VBox spacing="4.0">
                            <children>
                               <Label text="Filtrar por Tipo:" />
                               <ComboBox fx:id="cmbFiltroTipo" prefWidth="170.0" />
                            </children>
                         </VBox>
-                        <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                        <VBox spacing="4.0" HBox.hgrow="ALWAYS">
                            <children>
                               <Label text="Buscar:" />
                               <TextField fx:id="txtBuscar" promptText="Buscar por código o cliente..." />
@@ -71,20 +62,129 @@
                   </HBox>
                   <TableView fx:id="tblEquipos" VBox.vgrow="ALWAYS">
                      <columns>
-                        <TableColumn fx:id="colCodigo" prefWidth="90.0" text="Código" />
-                        <TableColumn fx:id="colTipo" prefWidth="110.0" text="Tipo" />
-                        <TableColumn fx:id="colEspecificaciones" prefWidth="170.0" text="Especificaciones" />
-                        <TableColumn fx:id="colDias" prefWidth="65.0" text="Días" />
-                        <TableColumn fx:id="colValorBase" prefWidth="105.0" text="Valor Base/Día" />
-                        <TableColumn fx:id="colGarantia" prefWidth="85.0" text="Garantía" />
-                        <TableColumn fx:id="colEstado" prefWidth="110.0" text="Estado" />
-                        <TableColumn fx:id="colCliente" prefWidth="130.0" text="Cliente" />
-                        <TableColumn fx:id="colCostoTotal" prefWidth="105.0" text="Costo Total" />
+                        <TableColumn fx:id="colCodigo" prefWidth="85.0" text="Código" />
+                        <TableColumn fx:id="colTipo" prefWidth="105.0" text="Tipo" />
+                        <TableColumn fx:id="colEspecificaciones" prefWidth="160.0" text="Especificaciones" />
+                        <TableColumn fx:id="colDias" prefWidth="60.0" text="Días" />
+                        <TableColumn fx:id="colValorBase" prefWidth="100.0" text="Valor Base/Día" />
+                        <TableColumn fx:id="colGarantia" prefWidth="80.0" text="Garantía" />
+                        <TableColumn fx:id="colEstado" prefWidth="105.0" text="Estado" />
+                        <TableColumn fx:id="colCliente" prefWidth="120.0" text="Cliente" />
+                        <TableColumn fx:id="colCostoTotal" prefWidth="92.0" text="Costo Total" />
                      </columns>
                   </TableView>
+                  <Label fx:id="lblEstadoMensaje" text="Listo • Cargado correctamente." />
                </children>
             </VBox>
          </center>
+         <right>
+            <VBox prefWidth="310.0" spacing="7.0" BorderPane.alignment="CENTER">
+               <padding>
+                  <Insets bottom="16.0" left="14.0" right="16.0" top="16.0" />
+               </padding>
+               <children>
+                  <Label text="Detalle / Formulario de Equipo">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                  </Label>
+
+                  <VBox spacing="2.0">
+                     <children>
+                        <Label text="Código (EQ-0000)" />
+                        <TextField fx:id="txtCodigo" promptText="Ej: EQ-1001" />
+                     </children>
+                  </VBox>
+
+                  <VBox spacing="2.0">
+                     <children>
+                        <Label text="Tipo de Equipo" />
+                        <ComboBox fx:id="cmbTipoEquipo" maxWidth="1.7976931348623157E308" />
+                     </children>
+                  </VBox>
+
+                  <HBox spacing="10.0">
+                     <children>
+                        <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label text="Días (1-30)" />
+                              <TextField fx:id="txtDiasArriendo" promptText="1 a 30" />
+                           </children>
+                        </VBox>
+                        <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label text="Valor Base Diario ($)" />
+                              <TextField fx:id="txtValorBaseDiario" promptText="Mayor a 0" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+
+                  <VBox spacing="2.0">
+                     <children>
+                        <Label text="Estado" />
+                        <ComboBox fx:id="cmbEstado" maxWidth="1.7976931348623157E308" />
+                     </children>
+                  </VBox>
+
+                  <VBox spacing="2.0">
+                     <children>
+                        <Label text="Cliente Asociado" />
+                        <ComboBox fx:id="cmbCliente" maxWidth="1.7976931348623157E308" />
+                     </children>
+                  </VBox>
+
+                  <CheckBox fx:id="chkGarantiaExtendida" mnemonicParsing="false" text="Garantía Extendida Activa" />
+
+                  <VBox fx:id="boxAudiovisual" spacing="3.0">
+                     <children>
+                        <Label text="Equipo Audiovisual">
+                           <font>
+                              <Font name="System Bold" size="12.5" />
+                           </font>
+                        </Label>
+                        <Label text="Resolución" />
+                        <ComboBox fx:id="cmbResolucion" maxWidth="1.7976931348623157E308" />
+                        <CheckBox fx:id="chkIncluyeTripode" mnemonicParsing="false" text="Incluye Trípode (+15% recargo)" />
+                     </children>
+                  </VBox>
+
+                  <VBox fx:id="boxComputo" spacing="3.0">
+                     <children>
+                        <Label text="Equipo de Cómputo">
+                           <font>
+                              <Font name="System Bold" size="12.5" />
+                           </font>
+                        </Label>
+                        <Label text="Memoria RAM (8-128 GB)" />
+                        <TextField fx:id="txtMemoriaRam" promptText="Ej: 16 o 32" />
+                        <CheckBox fx:id="chkTarjetaDedicada" mnemonicParsing="false" text="Tarjeta Gráfica Dedicada" />
+                     </children>
+                  </VBox>
+
+                  <VBox spacing="2.0">
+                     <children>
+                        <Label fx:id="lblCostoBase" text="Costo Base: $0" />
+                        <Label fx:id="lblRecargos" text="Recargos: $0" />
+                        <Label fx:id="lblDescuentoCantidad" text="Descuento por Cantidad: $0" />
+                        <Label fx:id="lblCostoTotal" text="Costo Total Estimado: $0">
+                           <font>
+                              <Font name="System Bold" size="13.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </VBox>
+
+                  <HBox spacing="8.0">
+                     <children>
+                        <Button fx:id="btnGuardar" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Guardar" HBox.hgrow="ALWAYS" />
+                        <Button fx:id="btnEliminar" mnemonicParsing="false" text="Eliminar" />
+                        <Button fx:id="btnLimpiar" mnemonicParsing="false" text="Limpiar" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+         </right>
       </BorderPane>
    </children>
 </AnchorPane>
