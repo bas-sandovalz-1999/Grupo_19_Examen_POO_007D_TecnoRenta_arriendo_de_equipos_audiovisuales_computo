@@ -94,12 +94,226 @@ public class MainController {
                 EquipoAudiovisual.RES_4K
         ));
 
-        cmbTipoEquipo.valueProperty().addListener((obs, anterior, actual) -> actualizarCamposPorTipo());
+        cmbTipoEquipo.valueProperty().addListener((obs, anterior, actual) -> {
+            actualizarCamposPorTipo();
+            actualizarResumenCostos();
+        });
+
+        chkIncluyeTripode.selectedProperty().addListener((obs, ant, act) -> actualizarResumenCostos());
+        chkTarjetaDedicada.selectedProperty().addListener((obs, ant, act) -> actualizarResumenCostos());
+        cmbCliente.valueProperty().addListener((obs, ant, act) -> actualizarResumenCostos());
+        txtDiasArriendo.textProperty().addListener((obs, ant, act) -> actualizarResumenCostos());
+        txtValorBaseDiario.textProperty().addListener((obs, ant, act) -> actualizarResumenCostos());
+        txtMemoriaRam.textProperty().addListener((obs, ant, act) -> actualizarResumenCostos());
+
+        cmbFiltroTipo.valueProperty().addListener((obs, ant, act) -> aplicarFiltros());
+        txtBuscar.textProperty().addListener((obs, ant, act) -> aplicarFiltros());
+
+        tblEquipos.getSelectionModel().selectedItemProperty().addListener((obs, ant, seleccionado) -> {
+            if (seleccionado != null) {
+                cargarEnFormulario(seleccionado);
+            }
+        });
 
         configurarColumnas();
         cargarClientesEnCombo();
         cargarDatos();
         limpiarFormulario();
+    }
+
+    @FXML
+    private void onGuardar() {
+        try {
+            Equipo equipo = construirDesdeFormulario();
+            equipoRepository.guardar(equipo, enEdicion);
+            cargarClientesEnCombo();
+            cargarDatos();
+            limpiarFormulario();
+            mostrarExito("Equipo guardado correctamente.");
+        } catch (IllegalArgumentException | PersistenciaException e) {
+            mostrarError(e.getMessage());
+        }
+    }
+
+    @FXML
+    private void onEliminar() {
+        Equipo seleccionado = tblEquipos.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            mostrarError("Selecciona un equipo de la tabla para eliminar.");
+            return;
+        }
+        try {
+            equipoRepository.eliminar(seleccionado.getId());
+            if (enEdicion != null && enEdicion.getId() == seleccionado.getId()) {
+                limpiarFormulario();
+            }
+            cargarClientesEnCombo();
+            cargarDatos();
+            mostrarExito("Equipo eliminado correctamente.");
+        } catch (PersistenciaException e) {
+            mostrarError(e.getMessage());
+        }
+    }
+
+    @FXML
+    private void onLimpiar() {
+        limpiarFormulario();
+        mostrarInfo("Formulario limpio.");
+    }
+
+    private Equipo construirDesdeFormulario() {
+        String tipo = cmbTipoEquipo.getValue();
+        if (tipo == null) {
+            throw new IllegalArgumentException("Selecciona un tipo de equipo.");
+        }
+        int dias = parsearEntero(txtDiasArriendo.getText(), "Los días de arriendo deben ser un número entero.");
+        double valorBase = parsearDouble(txtValorBaseDiario.getText(), "El valor base diario debe ser un número válido.");
+        EstadoEquipo estado = cmbEstado.getValue();
+        Cliente cliente = cmbCliente.getValue();
+        boolean garantia = chkGarantiaExtendida.isSelected();
+
+        Equipo equipo;
+        if (TIPO_AUDIOVISUAL.equals(tipo)) {
+            equipo = new EquipoAudiovisual(
+                    txtCodigo.getText(), dias, valorBase, cmbResolucion.getValue(), chkIncluyeTripode.isSelected()
+            );
+        } else {
+            int ram = parsearEntero(txtMemoriaRam.getText(), "La memoria RAM debe ser un número entero.");
+            equipo = new EquipoComputo(
+                    txtCodigo.getText(), dias, valorBase, ram, chkTarjetaDedicada.isSelected()
+            );
+        }
+
+        equipo.setEstado(estado);
+        equipo.setGarantiaActiva(garantia);
+        equipo.setCliente(cliente);
+        return equipo;
+    }
+
+    private void cargarEnFormulario(Equipo equipo) {
+        enEdicion = equipo;
+        txtCodigo.setText(equipo.getCodigo());
+        txtCodigo.setDisable(true);
+        txtDiasArriendo.setText(String.valueOf(equipo.getDiasArriendo()));
+        txtValorBaseDiario.setText(String.valueOf(equipo.getValorBaseDiario()));
+        cmbEstado.setValue(equipo.getEstado());
+        chkGarantiaExtendida.setSelected(equipo.isGarantiaActiva());
+
+        if (equipo.getCliente() != null) {
+            for (Cliente c : cmbCliente.getItems()) {
+                if (c.getIdCliente() == equipo.getCliente().getIdCliente()) {
+                    cmbCliente.setValue(c);
+                    break;
+                }
+            }
+        } else {
+            cmbCliente.setValue(null);
+        }
+
+        if (equipo instanceof EquipoAudiovisual av) {
+            cmbTipoEquipo.setDisable(true);
+            cmbTipoEquipo.setValue(TIPO_AUDIOVISUAL);
+            cmbResolucion.setValue(av.getResolucion());
+            chkIncluyeTripode.setSelected(av.isIncluyeTripode());
+        } else if (equipo instanceof EquipoComputo comp) {
+            cmbTipoEquipo.setDisable(true);
+            cmbTipoEquipo.setValue(TIPO_COMPUTO);
+            txtMemoriaRam.setText(String.valueOf(comp.getMemoriaRamGb()));
+            chkTarjetaDedicada.setSelected(comp.isTarjetaDedicada());
+        }
+
+        actualizarCamposPorTipo();
+        actualizarResumenCostos();
+    }
+
+    private void aplicarFiltros() {
+        String filtroTipo = cmbFiltroTipo.getValue();
+        String texto = txtBuscar.getText() == null ? "" : txtBuscar.getText().trim().toLowerCase(LOCALE_CL);
+
+        List<Equipo> filtrados = todosLosEquipos.stream()
+                .filter(e -> {
+                    if (TIPO_AUDIOVISUAL.equals(filtroTipo)) {
+                        return e instanceof EquipoAudiovisual;
+                    }
+                    if (TIPO_COMPUTO.equals(filtroTipo)) {
+                        return e instanceof EquipoComputo;
+                    }
+                    return true;
+                })
+                .filter(e -> {
+                    if (texto.isEmpty()) {
+                        return true;
+                    }
+                    boolean coincideCodigo = e.getCodigo() != null && e.getCodigo().toLowerCase(LOCALE_CL).contains(texto);
+                    boolean coincideCliente = e.getCliente() != null
+                            && e.getCliente().getNombreCompleto().toLowerCase(LOCALE_CL).contains(texto);
+                    return coincideCodigo || coincideCliente;
+                })
+                .toList();
+
+        tblEquipos.setItems(FXCollections.observableArrayList(filtrados));
+    }
+
+    private void actualizarResumenCostos() {
+        try {
+            int dias = Integer.parseInt(txtDiasArriendo.getText().trim());
+            double valorBase = Double.parseDouble(txtValorBaseDiario.getText().trim());
+            if (dias < Equipo.DURACION_MINIMA || dias > Equipo.DURACION_MAXIMA || valorBase <= 0) {
+                resetearLabelsCostos();
+                return;
+            }
+
+            double base = dias * valorBase;
+            double conRecargo = base;
+            String tipo = cmbTipoEquipo.getValue();
+
+            if (TIPO_AUDIOVISUAL.equals(tipo) && chkIncluyeTripode.isSelected()) {
+                conRecargo += base * EquipoAudiovisual.RECARGO_TRIPODE;
+            } else if (TIPO_COMPUTO.equals(tipo)) {
+                try {
+                    int ram = Integer.parseInt(txtMemoriaRam.getText().trim());
+                    if (ram >= EquipoComputo.UMBRAL_RECARGO_RAM) {
+                        conRecargo += base * EquipoComputo.RECARGO_RAM;
+                    }
+                } catch (NumberFormatException ignored) {
+                }
+            }
+
+            double recargos = conRecargo - base;
+            boolean aplicaR4 = equipoRepository.aplicaDescuentoR4(todosLosEquipos, cmbCliente.getValue());
+            double descuento = aplicaR4 ? conRecargo * Equipo.DESCUENTO_CANTIDAD : 0.0;
+            double total = conRecargo - descuento;
+
+            lblCostoBase.setText("Costo Base: " + formatearMonto(base));
+            lblRecargos.setText("Recargos: " + formatearMonto(recargos));
+            lblDescuentoCantidad.setText("Descuento por Cantidad: -" + formatearMonto(descuento));
+            lblCostoTotal.setText("Costo Total Estimado: " + formatearMonto(total));
+        } catch (NumberFormatException | NullPointerException e) {
+            resetearLabelsCostos();
+        }
+    }
+
+    private void resetearLabelsCostos() {
+        lblCostoBase.setText("Costo Base: $0");
+        lblRecargos.setText("Recargos: $0");
+        lblDescuentoCantidad.setText("Descuento por Cantidad: $0");
+        lblCostoTotal.setText("Costo Total Estimado: $0");
+    }
+
+    private int parsearEntero(String valor, String mensajeError) {
+        try {
+            return Integer.parseInt(valor.trim());
+        } catch (Exception e) {
+            throw new IllegalArgumentException(mensajeError);
+        }
+    }
+
+    private double parsearDouble(String valor, String mensajeError) {
+        try {
+            return Double.parseDouble(valor.trim());
+        } catch (Exception e) {
+            throw new IllegalArgumentException(mensajeError);
+        }
     }
 
     private void configurarColumnas() {
@@ -132,7 +346,7 @@ public class MainController {
         try {
             todosLosEquipos.clear();
             todosLosEquipos.addAll(equipoRepository.listarEquipos());
-            tblEquipos.setItems(FXCollections.observableArrayList(todosLosEquipos));
+            aplicarFiltros();
             actualizarCapacidad();
             mostrarExito("Listo • Cargado correctamente (" + todosLosEquipos.size() + " equipos).");
         } catch (PersistenciaException e) {
@@ -176,15 +390,8 @@ public class MainController {
         chkTarjetaDedicada.setSelected(false);
 
         actualizarCamposPorTipo();
-        actualizarResumenCostos();
+        resetearLabelsCostos();
         tblEquipos.getSelectionModel().clearSelection();
-    }
-
-    private void actualizarResumenCostos() {
-        lblCostoBase.setText("Costo Base: $0");
-        lblRecargos.setText("Recargos: $0");
-        lblDescuentoCantidad.setText("Descuento por Cantidad: $0");
-        lblCostoTotal.setText("Costo Total Estimado: $0");
     }
 
     private void actualizarCapacidad() {
@@ -215,8 +422,14 @@ public class MainController {
         lblEstadoMensaje.setText(mensaje);
     }
 
+    private void mostrarInfo(String mensaje) {
+        lblEstadoMensaje.setStyle("-fx-text-fill: #1f3a56;");
+        lblEstadoMensaje.setText(mensaje);
+    }
+
     private void mostrarError(String mensaje) {
         lblEstadoMensaje.setStyle("-fx-text-fill: #9e1b1b;");
         lblEstadoMensaje.setText(mensaje);
     }
 }
+
