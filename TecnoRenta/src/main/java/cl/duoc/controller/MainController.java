@@ -1,9 +1,14 @@
 package cl.duoc.controller;
 
+import cl.duoc.dao.PersistenciaException;
 import cl.duoc.model.Cliente;
 import cl.duoc.model.Equipo;
+import cl.duoc.model.EquipoAudiovisual;
+import cl.duoc.model.EquipoComputo;
 import cl.duoc.model.EstadoEquipo;
 import cl.duoc.repository.EquipoRepository;
+import javafx.beans.property.SimpleObjectProperty;
+import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -15,7 +20,13 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+
 public class MainController {
+
+    private static final Locale LOCALE_CL = Locale.forLanguageTag("es-CL");
 
     private final EquipoRepository equipoRepository = new EquipoRepository();
 
@@ -64,6 +75,7 @@ public class MainController {
     @FXML private Button btnEliminar;
     @FXML private Button btnLimpiar;
 
+    private final List<Equipo> todosLosEquipos = new ArrayList<>();
     private Equipo enEdicion;
 
     @FXML
@@ -71,5 +83,72 @@ public class MainController {
         tblEquipos.setPlaceholder(new Label("No hay equipos para mostrar."));
         cmbFiltroTipo.setItems(FXCollections.observableArrayList("Todos", "Audiovisual", "Cómputo"));
         cmbFiltroTipo.setValue("Todos");
+
+        configurarColumnas();
+        cargarDatos();
+    }
+
+    private void configurarColumnas() {
+        colCodigo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getCodigo()));
+        colTipo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getTipoEquipo()));
+        colEspecificaciones.setCellValueFactory(c -> new SimpleStringProperty(formatearEspecificaciones(c.getValue())));
+        colDias.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getDiasArriendo()));
+        colValorBase.setCellValueFactory(c -> new SimpleStringProperty(formatearMonto(c.getValue().getValorBaseDiario())));
+        colGarantia.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().isGarantiaActiva() ? "Activa" : "No"));
+        colEstado.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getEstado().getDescripcion()));
+        colCliente.setCellValueFactory(c -> new SimpleStringProperty(
+                c.getValue().getCliente() != null ? c.getValue().getCliente().getNombreCompleto() : "Sin cliente"));
+        colCostoTotal.setCellValueFactory(c -> {
+            boolean descR4 = equipoRepository.aplicaDescuentoR4(todosLosEquipos, c.getValue().getCliente());
+            return new SimpleStringProperty(formatearMonto(c.getValue().calcularCostoArriendoFinal(descR4)));
+        });
+    }
+
+    private void cargarDatos() {
+        try {
+            todosLosEquipos.clear();
+            todosLosEquipos.addAll(equipoRepository.listarEquipos());
+            tblEquipos.setItems(FXCollections.observableArrayList(todosLosEquipos));
+            actualizarCapacidad();
+            mostrarExito("Listo • Cargado correctamente (" + todosLosEquipos.size() + " equipos).");
+        } catch (PersistenciaException e) {
+            todosLosEquipos.clear();
+            tblEquipos.getItems().clear();
+            actualizarCapacidad();
+            mostrarError("Error al cargar equipos: " + e.getMessage());
+        }
+    }
+
+    private void actualizarCapacidad() {
+        long av = equipoRepository.contarPorTipo(todosLosEquipos, EquipoAudiovisual.class);
+        long comp = equipoRepository.contarPorTipo(todosLosEquipos, EquipoComputo.class);
+        lblCapacidad.setText("Audiovisuales: " + av + "/" + EquipoRepository.MAX_AUDIOVISUAL
+                + " • Cómputo: " + comp + "/" + EquipoRepository.MAX_COMPUTO);
+    }
+
+    private String formatearEspecificaciones(Equipo equipo) {
+        if (equipo instanceof EquipoAudiovisual av) {
+            String tripode = av.isIncluyeTripode() ? "Con trípode" : "Sin trípode";
+            return av.getResolucion() + " • " + tripode;
+        }
+        if (equipo instanceof EquipoComputo comp) {
+            String gpu = comp.isTarjetaDedicada() ? "GPU dedicada" : "GPU integrada";
+            return comp.getMemoriaRamGb() + " GB RAM • " + gpu;
+        }
+        return "";
+    }
+
+    private String formatearMonto(double monto) {
+        return String.format(LOCALE_CL, "$%,.0f", monto);
+    }
+
+    private void mostrarExito(String mensaje) {
+        lblEstadoMensaje.setStyle("-fx-text-fill: #1e6b34;");
+        lblEstadoMensaje.setText(mensaje);
+    }
+
+    private void mostrarError(String mensaje) {
+        lblEstadoMensaje.setStyle("-fx-text-fill: #9e1b1b;");
+        lblEstadoMensaje.setText(mensaje);
     }
 }
