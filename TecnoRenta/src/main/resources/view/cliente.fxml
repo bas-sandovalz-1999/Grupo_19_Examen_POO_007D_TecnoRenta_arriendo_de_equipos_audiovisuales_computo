@@ -37,15 +37,26 @@
                                         <Font name="System Bold" size="22.0" />
                                     </font>
                                 </Label>
-                                <Label fx:id="lblLimiteCliente" text="Gestión y control de clientes asociados (Máx. 3 equipos arrendados por cliente)" />
+                                <Label fx:id="lblLimiteCliente" text="Gestión y control de clientes asociados (Máx. 3 equipos arrendados por cliente - R2)" />
                             </children>
                         </VBox>
                         <VBox spacing="4.0">
                             <children>
                                 <Label text="Buscar Cliente:" />
-                                <TextField fx:id="txtBuscarCliente" prefHeight="17.0" prefWidth="1218.0" promptText="Buscar por RUT o nombre completo..." />
+                                <TextField fx:id="txtBuscarCliente" promptText="Buscar por RUT o nombre completo..." />
                             </children>
                         </VBox>
+                        <TableView fx:id="tblClientes" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colRut" prefWidth="120.0" text="RUT" />
+                                <TableColumn fx:id="colNombreCompleto" prefWidth="170.0" text="Nombre Completo" />
+                                <TableColumn fx:id="colTelefono" prefWidth="110.0" text="Teléfono" />
+                                <TableColumn fx:id="colEquiposArrendados" prefWidth="210.0" text="Equipos Arrendados" />
+                                <TableColumn fx:id="colDescuentoR4" prefWidth="140.0" text="Descuento" />
+                                <TableColumn fx:id="colEstadoArriendos" prefWidth="130.0" text="Estado Arriendos" />
+                            </columns>
+                        </TableView>
+                        <Label fx:id="lblEstadoMensaje" text="Listo • Cargado correctamente." />
                     </children>
                 </VBox>
             </center>
