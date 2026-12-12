@@ -17,18 +17,13 @@ import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
 import javafx.event.ActionEvent;
-import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.net.URL;
 import javafx.stage.Modality;
-import javafx.stage.Stage;
 
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -36,7 +31,7 @@ import java.util.Locale;
 public class MainController {
 
     private static final String VISTA_EQUIPOS = "/view/main.fxml";
-    private static final String VISTA_CLIENTES = "/view/cliente.fxml";
+    private static final String VISTA_CLIENTES = "/view/clientes.fxml";
     private static final Locale LOCALE_CL = Locale.forLanguageTag("es-CL");
     private static final String TIPO_AUDIOVISUAL = "Audiovisual";
     private static final String TIPO_COMPUTO = "Cómputo";
@@ -215,29 +210,6 @@ public class MainController {
     private void onLimpiar() {
         limpiarFormulario();
         mostrarInfo("Formulario limpio.");
-    }
-
-    @FXML
-    private void onAbrirClientes() {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/clientes.fxml"));
-            Parent root = loader.load();
-
-            Stage modal = new Stage();
-            modal.setTitle("TecnoRenta • Gestión de Clientes");
-            modal.initModality(Modality.APPLICATION_MODAL);
-            if (btnNavClientes != null && btnNavClientes.getScene() != null) {
-                modal.initOwner(btnNavClientes.getScene().getWindow());
-            }
-            modal.setScene(new Scene(root));
-            modal.setResizable(false);
-            modal.showAndWait();
-
-            cargarClientesEnCombo();
-            cargarDatos();
-        } catch (IOException e) {
-            mostrarError("No se pudo abrir la ventana de clientes: " + e.getMessage());
-        }
     }
 
     private Equipo construirDesdeFormulario() {
@@ -475,8 +447,6 @@ public class MainController {
         txtValorBaseDiario.clear();
         cmbEstado.setValue(EstadoEquipo.DISPONIBLE);
         cmbCliente.setValue(null);
-        chkGarantiaExtendida.setSelected(false);
-
         actualizarDisponibilidadCliente();
         chkGarantiaExtendida.setSelected(false);
 

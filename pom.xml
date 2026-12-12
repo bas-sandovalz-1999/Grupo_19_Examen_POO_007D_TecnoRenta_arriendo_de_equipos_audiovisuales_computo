@@ -20,7 +20,6 @@
     </properties>
 
     <dependencies>
-        <!-- JavaFX: controles gráficos y vistas FXML -->
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-controls</artifactId>
@@ -31,8 +30,6 @@
             <artifactId>javafx-fxml</artifactId>
             <version>${javafx.version}</version>
         </dependency>
-
-        <!-- Driver JDBC de MySQL -->
         <dependency>
             <groupId>com.mysql</groupId>
             <artifactId>mysql-connector-j</artifactId>
@@ -42,13 +39,12 @@
 
     <build>
         <plugins>
-            <!-- Permite ejecutar la aplicación con: mvn javafx:run -->
             <plugin>
                 <groupId>org.openjfx</groupId>
                 <artifactId>javafx-maven-plugin</artifactId>
                 <version>0.0.8</version>
                 <configuration>
-                    <mainClass>cl.duoc.model.Launcher</mainClass>
+                    <mainClass>cl.duoc.Launcher</mainClass>
                 </configuration>
             </plugin>
         </plugins>

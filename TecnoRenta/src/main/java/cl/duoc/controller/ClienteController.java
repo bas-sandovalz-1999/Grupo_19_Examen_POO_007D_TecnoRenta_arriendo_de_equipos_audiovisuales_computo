@@ -13,12 +13,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.ListView;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -31,7 +26,7 @@ public class ClienteController {
 
     private static final Locale LOCALE_CL = Locale.forLanguageTag("es-CL");
     private static final String VISTA_EQUIPOS = "/view/main.fxml";
-    private static final String VISTA_CLIENTES = "/view/cliente.fxml";
+    private static final String VISTA_CLIENTES = "/view/clientes.fxml";
 
     private final ClienteRepository clienteRepository = new ClienteRepository();
 
@@ -115,6 +110,16 @@ public class ClienteController {
             mostrarError("Selecciona un cliente de la tabla para eliminar.");
             return;
         }
+
+        Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmacion.setTitle("Confirmar eliminación");
+        confirmacion.setHeaderText("¿Eliminar al cliente " + seleccionado.getNombreCompleto() + "?");
+        confirmacion.setContentText("Esta acción eliminará el registro permanentemente.");
+
+        if (confirmacion.showAndWait().orElse(ButtonType.CANCEL) != ButtonType.OK) {
+            return;
+        }
+
         try {
             clienteRepository.eliminar(seleccionado.getIdCliente());
             if (enEdicion != null && enEdicion.getIdCliente() == seleccionado.getIdCliente()) {

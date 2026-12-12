@@ -50,7 +50,7 @@ public class ClienteRepository {
     }
 
     public boolean aplicaDescuento(List<Equipo> equipos, int idCliente) {
-        return equiposDeCliente(equipos, idCliente).size() >= MIN_ITEMS_DESCUENTO;
+        return contarArrendadosDeCliente(equipos, idCliente) >= MIN_ITEMS_DESCUENTO;
     }
 
     public void validarGuardado(Cliente cliente, Cliente enEdicion) throws PersistenciaException {
@@ -80,5 +80,4 @@ public class ClienteRepository {
         }
         clienteDao.eliminar(idCliente);
     }
-
 }

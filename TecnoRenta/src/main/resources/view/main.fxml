@@ -20,7 +20,7 @@
                      </font>
                   </Label>
                   <Button fx:id="btnNavEquipos" disable="true" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Equipos" />
-                  <Button fx:id="btnNavClientes" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onAbrirClientes" text="Clientes" />
+                  <Button fx:id="btnNavClientes" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onNavClientes" text="Clientes" />
                </children>
             </VBox>
          </left>

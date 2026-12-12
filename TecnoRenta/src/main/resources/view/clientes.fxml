@@ -20,7 +20,7 @@
                             </font>
                         </Label>
                         <Button fx:id="btnNavEquipos" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onNavEquipos" text="Equipos" />
-                        <Button fx:id="btnNavClientes" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onNavClientes" text="Clientes" />
+                        <Button fx:id="btnNavClientes" disable="true" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Clientes" />
                     </children>
                 </VBox>
             </left>
@@ -37,7 +37,7 @@
                                         <Font name="System Bold" size="22.0" />
                                     </font>
                                 </Label>
-                                <Label fx:id="lblLimiteCliente" text="Gestión y control de clientes asociados (Máx. 3 equipos arrendados por cliente )" />
+                                <Label fx:id="lblLimiteCliente" text="Gestión y control de clientes asociados (Máx. 3 equipos arrendados por cliente)" />
                             </children>
                         </VBox>
                         <VBox spacing="4.0">
@@ -75,14 +75,14 @@
                         <VBox spacing="3.0">
                             <children>
                                 <Label text="RUT (Único y obligatorio)" />
-                                <TextField fx:id="txtRut" promptText="Ej: 17.654.321-0" />
+                                <TextField fx:id="txtRut" promptText="Ej: 17654321-0" />
                             </children>
                         </VBox>
 
                         <VBox spacing="3.0">
                             <children>
                                 <Label text="Nombre" />
-                                <TextField fx:id="txtNombre" promptText="Ej: Rodrigez Peña" />
+                                <TextField fx:id="txtNombre" promptText="Ej: Rodríguez Peña" />
                             </children>
                         </VBox>
 
