@@ -16,7 +16,7 @@ El proyecto sigue una organización por capas inspirada en MVC con repositorios 
 * `repository`: reglas de negocio, validaciones y consultas combinadas (`EquipoRepository`, `ClienteRepository`).
 * `controller`: controladores de las vistas JavaFX (`MainController`, `ClienteController`).
 * `database`: gestión de conexión a la base de datos (`DatabaseConnection`).
-* `resources/view`: interfaces FXML (`main.fxml` y `cliente.fxml`).
+* `resources/view`: interfaces FXML (`main.fxml` y `clientes.fxml`).
 * `App` y `Launcher`: punto de entrada y arranque de la aplicación JavaFX.
 
 ## Modelo y Reglas de Negocio
