@@ -11,15 +11,15 @@ import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.CheckBox;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.Label;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -99,6 +99,11 @@ public class MainController {
             actualizarResumenCostos();
         });
 
+        cmbEstado.valueProperty().addListener((obs, anterior, actual) -> {
+            actualizarDisponibilidadCliente();
+            actualizarResumenCostos();
+        });
+
         chkIncluyeTripode.selectedProperty().addListener((obs, ant, act) -> actualizarResumenCostos());
         chkTarjetaDedicada.selectedProperty().addListener((obs, ant, act) -> actualizarResumenCostos());
         cmbCliente.valueProperty().addListener((obs, ant, act) -> actualizarResumenCostos());
@@ -142,6 +147,16 @@ public class MainController {
             mostrarError("Selecciona un equipo de la tabla para eliminar.");
             return;
         }
+
+        Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmacion.setTitle("Confirmar eliminación");
+        confirmacion.setHeaderText("¿Eliminar el equipo " + seleccionado.getCodigo() + "?");
+        confirmacion.setContentText("Esta acción eliminará el registro permanentemente.");
+
+        if (confirmacion.showAndWait().orElse(ButtonType.CANCEL) != ButtonType.OK) {
+            return;
+        }
+
         try {
             equipoRepository.eliminar(seleccionado.getId());
             if (enEdicion != null && enEdicion.getId() == seleccionado.getId()) {
@@ -161,6 +176,29 @@ public class MainController {
         mostrarInfo("Formulario limpio.");
     }
 
+    @FXML
+    private void onAbrirClientes() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/clientes.fxml"));
+            Parent root = loader.load();
+
+            Stage modal = new Stage();
+            modal.setTitle("TecnoRenta • Gestión de Clientes");
+            modal.initModality(Modality.APPLICATION_MODAL);
+            if (btnNavClientes != null && btnNavClientes.getScene() != null) {
+                modal.initOwner(btnNavClientes.getScene().getWindow());
+            }
+            modal.setScene(new Scene(root));
+            modal.setResizable(false);
+            modal.showAndWait();
+
+            cargarClientesEnCombo();
+            cargarDatos();
+        } catch (IOException e) {
+            mostrarError("No se pudo abrir la ventana de clientes: " + e.getMessage());
+        }
+    }
+
     private Equipo construirDesdeFormulario() {
         String tipo = cmbTipoEquipo.getValue();
         if (tipo == null) {
@@ -169,7 +207,7 @@ public class MainController {
         int dias = parsearEntero(txtDiasArriendo.getText(), "Los días de arriendo deben ser un número entero.");
         double valorBase = parsearDouble(txtValorBaseDiario.getText(), "El valor base diario debe ser un número válido.");
         EstadoEquipo estado = cmbEstado.getValue();
-        Cliente cliente = cmbCliente.getValue();
+        Cliente cliente = (estado == EstadoEquipo.ARRENDADO) ? cmbCliente.getValue() : null;
         boolean garantia = chkGarantiaExtendida.isSelected();
 
         Equipo equipo;
@@ -198,6 +236,8 @@ public class MainController {
         txtValorBaseDiario.setText(String.valueOf(equipo.getValorBaseDiario()));
         cmbEstado.setValue(equipo.getEstado());
         chkGarantiaExtendida.setSelected(equipo.isGarantiaActiva());
+
+        actualizarDisponibilidadCliente();
 
         if (equipo.getCliente() != null) {
             for (Cliente c : cmbCliente.getItems()) {
@@ -280,7 +320,12 @@ public class MainController {
             }
 
             double recargos = conRecargo - base;
-            boolean aplicaR4 = equipoRepository.aplicaDescuentoR4(todosLosEquipos, cmbCliente.getValue());
+            boolean aplicaR4 = equipoRepository.aplicaDescuentoR4Proyectado(
+                    todosLosEquipos,
+                    cmbCliente.getValue(),
+                    cmbEstado.getValue(),
+                    enEdicion
+            );
             double descuento = aplicaR4 ? conRecargo * Equipo.DESCUENTO_CANTIDAD : 0.0;
             double total = conRecargo - descuento;
 
@@ -357,6 +402,14 @@ public class MainController {
         }
     }
 
+    private void actualizarDisponibilidadCliente() {
+        boolean esArrendado = cmbEstado.getValue() == EstadoEquipo.ARRENDADO;
+        cmbCliente.setDisable(!esArrendado);
+        if (!esArrendado) {
+            cmbCliente.setValue(null);
+        }
+    }
+
     private void actualizarCamposPorTipo() {
         String tipo = cmbTipoEquipo.getValue();
         boolean esAudiovisual = TIPO_AUDIOVISUAL.equals(tipo);
@@ -381,6 +434,9 @@ public class MainController {
         txtValorBaseDiario.clear();
         cmbEstado.setValue(EstadoEquipo.DISPONIBLE);
         cmbCliente.setValue(null);
+        chkGarantiaExtendida.setSelected(false);
+
+        actualizarDisponibilidadCliente();
         chkGarantiaExtendida.setSelected(false);
 
         cmbResolucion.setValue(EquipoAudiovisual.RES_FULL_HD);

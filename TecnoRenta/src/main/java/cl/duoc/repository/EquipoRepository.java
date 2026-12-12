@@ -28,6 +28,9 @@ public class EquipoRepository {
     }
 
     public EquipoRepository(EquipoDao equipoDao, ClienteDao clienteDao) {
+        if (equipoDao == null || clienteDao == null) {
+            throw new IllegalArgumentException("Los DAOs no pueden ser nulos.");
+        }
         this.equipoDao = equipoDao;
         this.clienteDao = clienteDao;
     }
@@ -49,12 +52,39 @@ public class EquipoRepository {
             return false;
         }
         long asociados = equipos.stream()
+                .filter(e -> e.getEstado() == EstadoEquipo.ARRENDADO)
                 .filter(e -> e.getCliente() != null && e.getCliente().getIdCliente() == cliente.getIdCliente())
                 .count();
         return asociados >= MIN_ITEMS_DESCUENTO_R4;
     }
 
+    public boolean aplicaDescuentoR4Proyectado(List<Equipo> equiposActuales,
+                                               Cliente clienteSeleccionado,
+                                               EstadoEquipo estadoSeleccionado,
+                                               Equipo enEdicion) {
+        if (clienteSeleccionado == null || estadoSeleccionado != EstadoEquipo.ARRENDADO) {
+            return false;
+        }
+        long otrosArrendados = equiposActuales.stream()
+                .filter(e -> enEdicion == null || e.getId() != enEdicion.getId())
+                .filter(e -> e.getEstado() == EstadoEquipo.ARRENDADO)
+                .filter(e -> e.getCliente() != null
+                        && e.getCliente().getIdCliente() == clienteSeleccionado.getIdCliente())
+                .count();
+        return (otrosArrendados + 1) >= MIN_ITEMS_DESCUENTO_R4;
+    }
+
     public void validarReglasGuardado(Equipo equipo, Equipo enEdicion) throws PersistenciaException {
+        if (equipo == null) {
+            throw new IllegalArgumentException("El equipo no puede ser nulo.");
+        }
+        if (equipo.getEstado() == EstadoEquipo.ARRENDADO && equipo.getCliente() == null) {
+            throw new IllegalArgumentException("Debe seleccionar un cliente cuando el estado del equipo es Arrendado.");
+        }
+        if (equipo.getEstado() != EstadoEquipo.ARRENDADO) {
+            equipo.setCliente(null);
+        }
+
         List<Equipo> actuales = equipoDao.listarTodos();
 
         if (enEdicion == null) {
