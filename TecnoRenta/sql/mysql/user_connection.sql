@@ -1,0 +1,3 @@
+CREATE USER IF NOT EXISTS 'duoc'@'localhost' IDENTIFIED BY 'Duoc.2026';
+GRANT ALL PRIVILEGES ON tecnorenta.* TO 'duoc'@'localhost';
+FLUSH PRIVILEGES;
