@@ -19,6 +19,15 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+
+import java.io.IOException;
+import java.net.URL;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -26,6 +35,8 @@ import java.util.Locale;
 
 public class MainController {
 
+    private static final String VISTA_EQUIPOS = "/view/main.fxml";
+    private static final String VISTA_CLIENTES = "/view/cliente.fxml";
     private static final Locale LOCALE_CL = Locale.forLanguageTag("es-CL");
     private static final String TIPO_AUDIOVISUAL = "Audiovisual";
     private static final String TIPO_COMPUTO = "Cómputo";
@@ -119,6 +130,36 @@ public class MainController {
         cargarClientesEnCombo();
         cargarDatos();
         limpiarFormulario();
+    }
+
+    @FXML
+    private void onNavEquipos(ActionEvent event) {
+        cambiarVista(event, VISTA_EQUIPOS);
+    }
+
+    @FXML
+    private void onNavClientes(ActionEvent event) {
+        cambiarVista(event, VISTA_CLIENTES);
+    }
+
+    private void cambiarVista(ActionEvent event, String rutaFxml) {
+        try {
+            URL recurso = getClass().getResource(rutaFxml);
+            if (recurso == null) {
+                mostrarError("No se encontró la vista: " + rutaFxml);
+                return;
+            }
+            Parent root = FXMLLoader.load(recurso);
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            Scene scene = stage.getScene();
+            if (scene == null) {
+                stage.setScene(new Scene(root));
+            } else {
+                scene.setRoot(root);
+            }
+        } catch (IOException e) {
+            mostrarError("Error al cambiar de vista: " + e.getMessage());
+        }
     }
 
     @FXML
