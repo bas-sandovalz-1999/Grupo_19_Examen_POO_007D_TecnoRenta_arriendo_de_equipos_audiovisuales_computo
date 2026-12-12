@@ -7,20 +7,31 @@ import cl.duoc.model.EstadoEquipo;
 import cl.duoc.repository.ClienteRepository;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.stage.Stage;
 
+import java.io.IOException;
+import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
 public class ClienteController {
+
     private static final Locale LOCALE_CL = Locale.forLanguageTag("es-CL");
+    private static final String VISTA_EQUIPOS = "/view/main.fxml";
+    private static final String VISTA_CLIENTES = "/view/cliente.fxml";
 
     private final ClienteRepository clienteRepository = new ClienteRepository();
 
@@ -72,6 +83,92 @@ public class ClienteController {
         configurarColumnas();
         cargarDatos();
         limpiarFormulario();
+    }
+
+    @FXML
+    private void onNavEquipos(ActionEvent event) {
+        cambiarVista(event, VISTA_EQUIPOS);
+    }
+
+    @FXML
+    private void onNavClientes(ActionEvent event) {
+        cambiarVista(event, VISTA_CLIENTES);
+    }
+
+    @FXML
+    private void onGuardarCliente() {
+        try {
+            Cliente cliente = construirDesdeFormulario();
+            clienteRepository.guardar(cliente, enEdicion);
+            cargarDatos();
+            limpiarFormulario();
+            mostrarExito("Cliente guardado correctamente.");
+        } catch (IllegalArgumentException | PersistenciaException e) {
+            mostrarError(e.getMessage());
+        }
+    }
+
+    @FXML
+    private void onEliminarCliente() {
+        Cliente seleccionado = tblClientes.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            mostrarError("Selecciona un cliente de la tabla para eliminar.");
+            return;
+        }
+        try {
+            clienteRepository.eliminar(seleccionado.getIdCliente());
+            if (enEdicion != null && enEdicion.getIdCliente() == seleccionado.getIdCliente()) {
+                limpiarFormulario();
+            }
+            cargarDatos();
+            mostrarExito("Cliente eliminado correctamente.");
+        } catch (IllegalArgumentException | PersistenciaException e) {
+            mostrarError(e.getMessage());
+        }
+    }
+
+    @FXML
+    private void onLimpiarCliente() {
+        limpiarFormulario();
+        mostrarInfo("Formulario limpio.");
+    }
+
+    private Cliente construirDesdeFormulario() {
+        String rut = txtRut.getText() == null ? "" : txtRut.getText().trim().toUpperCase(LOCALE_CL);
+        String nombre = txtNombre.getText() == null ? "" : txtNombre.getText().trim();
+        String telefono = txtTelefono.getText() == null ? "" : txtTelefono.getText().trim();
+
+        if (rut.isEmpty()) {
+            throw new IllegalArgumentException("El RUT es obligatorio.");
+        }
+        if (nombre.isEmpty()) {
+            throw new IllegalArgumentException("El nombre completo es obligatorio.");
+        }
+        if (!telefono.matches("\\d{9}")) {
+            throw new IllegalArgumentException("El teléfono debe tener exactamente 9 dígitos.");
+        }
+
+        return new Cliente(rut, nombre, telefono);
+    }
+
+    private void cambiarVista(ActionEvent event, String rutaFxml) {
+        try {
+            URL recurso = getClass().getResource(rutaFxml);
+            if (recurso == null) {
+                mostrarError("No se encontró la vista: " + rutaFxml);
+                return;
+            }
+            Parent root = FXMLLoader.load(recurso);
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            Scene scene = stage.getScene();
+            if (scene == null) {
+                stage.setScene(new Scene(root));
+            } else {
+                scene.setRoot(root);
+            }
+        } catch (IOException e) {
+            mostrarError("Error al cambiar de vista: " + e.getMessage());
+        }
     }
 
     private void configurarColumnas() {
@@ -191,6 +288,5 @@ public class ClienteController {
         lblEstadoMensaje.setStyle("-fx-text-fill: #9e1b1b;");
         lblEstadoMensaje.setText(mensaje);
     }
-
-
 }
+
