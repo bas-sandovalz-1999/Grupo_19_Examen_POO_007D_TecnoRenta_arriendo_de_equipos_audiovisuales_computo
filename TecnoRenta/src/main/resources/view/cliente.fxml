@@ -19,8 +19,8 @@
                                 <Font name="System Bold" size="21.0" />
                             </font>
                         </Label>
-                        <Button fx:id="btnNavEquipos" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Equipos" />
-                        <Button fx:id="btnNavClientes" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Clientes" />
+                        <Button fx:id="btnNavEquipos" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onNavEquipos" text="Equipos" />
+                        <Button fx:id="btnNavClientes" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onNavClientes" text="Clientes" />
                     </children>
                 </VBox>
             </left>
@@ -108,9 +108,9 @@
 
                         <HBox spacing="8.0">
                             <children>
-                                <Button fx:id="btnGuardarCliente" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Guardar Cliente" HBox.hgrow="ALWAYS" />
-                                <Button fx:id="btnEliminarCliente" mnemonicParsing="false" text="Eliminar" />
-                                <Button fx:id="btnLimpiarCliente" mnemonicParsing="false" text="Limpiar" />
+                                <Button fx:id="btnGuardarCliente" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onGuardarCliente" text="Guardar Cliente" HBox.hgrow="ALWAYS" />
+                                <Button fx:id="btnEliminarCliente" mnemonicParsing="false" onAction="#onEliminarCliente" text="Eliminar" />
+                                <Button fx:id="btnLimpiarCliente" mnemonicParsing="false" onAction="#onLimpiarCliente" text="Limpiar" />
                             </children>
                         </HBox>
                     </children>
